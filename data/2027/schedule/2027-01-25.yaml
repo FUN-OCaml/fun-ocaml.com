@@ -36,7 +36,7 @@ schedule:
       note: "9:00 - 9:10 in Paris (CET)"
     - time: "13:40 - 14:15"
       event: "Keynote"
-      speaker: "To be announced"
+      speaker: "KC Sivaramakrishnan"
       kind: "keynote"
       note: "9:10 - 9:45 in Paris (CET)"
     - time: "14:15 - 14:50"
