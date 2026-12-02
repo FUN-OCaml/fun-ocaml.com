@@ -267,13 +267,44 @@ let travel_section =
   </div>
 
 let sponsors_section =
+  let render_sponsor_reason (reason: Data2027.Sponsors.reason) =
+  match reason with
+  | PlatinumSponsor -> "Platinum Sponsor"
+  | GoldSponsor -> "Gold Sponsor"
+  | BronzeSponsor -> "Bronze Sponsor"
+  | Sponsor -> "Sponsor"
+  | VolunteerOrOrganizer -> "Volunteer / organizer commitment"
+  in
   <div id="sponsors" class_="container mx-auto px-6 py-20">
     (h2 ~classes:"text-center" "Sponsors & Partners")
 
-    <div class_="text-center mt-8">
-      (<p class_="text-xl text-gray-600">(string "Sponsors will be announced soon.")</p>)
+    <div class_="mt-8 flex flex-wrap justify-center gap-8">
+      (list (
+        Data2027.Sponsors.all
+        |> List.map (fun (sponsor: Data2027.Sponsors.sponsor) ->
+          <a href=(sponsor.url) target=`_blank class_="text-center">
+            <div class_="h-24 flex items-center">
+                <img
+                    class_="object-contain max-h-24 mx-auto w-3xs max-w-full"
+                    alt=(sponsor.name ^ " logo")
+                    src=sponsor.logo_url
+                    width="200"
+                    height="96"
+                />
+            </div>
+            <div class_="font-bold">
+                (string sponsor.name)
+            </div>
+            (string (render_sponsor_reason sponsor.reason))
+          </a>
+        )
+      ))
     </div>
-    <div class_="text-center mt-6">
+    <div class_="text-center mt-10">
+      (<p class_="text-xl text-gray-600">(string "Want to support FUN OCaml 2027? Sponsorship is Bronze (€2,500), Gold (€6,000) or Platinum (€12,000), and the agreement has to be completed by 6 January 2027.")</p>)
+    </div>
+    <div class_="mt-6 flex flex-wrap justify-center gap-4">
+    (button ~href:"/2027/fun-ocaml-2027-sponsorship-brochure.pdf" "Download the sponsorship brochure (PDF)")
     (button ~href:"mailto:organizer@fun-ocaml.com?subject=Sponsoring%20FUN%20OCaml%202027&body=Hi%20Sabine,%0D%0A%0D%0Aplease%20give%20me%20an%20overview%20of%20sponsorship%20opportunities!" "Sponsor FUN OCaml?")
     </div>
   </div>

@@ -185,6 +185,7 @@ module Sponsors = struct
     | PlatinumSponsor
     | GoldSponsor
     | BronzeSponsor
+    | Sponsor
     | VolunteerOrOrganizer
 
   type sponsor = {
@@ -194,7 +195,15 @@ module Sponsors = struct
     reason : reason;
   }
 
-  let all : sponsor list = []
+  let all : sponsor list =
+    [
+      {
+        name = "OCaml Software Foundation";
+        logo_url = "/2027/sponsors/ocsf.svg";
+        url = "https://ocaml-sf.org";
+        reason = Sponsor;
+      };
+    ]
 end
 
 module Schedule = struct
