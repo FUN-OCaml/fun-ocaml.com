@@ -24,7 +24,7 @@ let string_opt = function
   | None -> string ""
 
 let hero_section =
-  <div id="event" class_="relative bg-[#1A202C] py-60">
+  <div id="event" class_="relative bg-[#1A202C] py-24 lg:py-60">
     <picture>
       <source srcset="/2027/img/hero-background-darkened.webp" type_="image/webp"/>
       <img src="/2027/img/hero-background-darkened.jpg" alt="MLR Convention Centre auditorium in Bengaluru, venue of FUN OCaml 2027" class_="absolute inset-0 w-full h-full object-cover" width="1535" height="940"/>
@@ -36,12 +36,12 @@ let hero_section =
       ])
       </h1>
       <div class_="mt-2 text-2xl lg:text-3xl text-white font-montserrat">(string "Conference & Workshops")</div>
-      <div class_="mt-4 text-7xl font-bold text-white font-montserrat">(string "BENGALURU")</div>
-      (tag ~classes:"text-3xl mt-6" "January 25 & 26, 2027")
-      <div class_="mt-4 text-xl text-white font-montserrat">(string "Hosted by FP Launchpad, IIT Madras")</div>
-      <a class_="flex items-center gap-2 text-white underline hover:no-underline text-xl mt-6" href=(registration_url) target=`_blank rel="noopener noreferrer">
-        (string "Register as an attendee here")
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" class_="w-6 h-6">
+      <div class_="mt-4 text-5xl sm:text-7xl font-bold text-white font-montserrat">(string "BENGALURU")</div>
+      <div class_="mt-6 text-2xl lg:text-3xl font-semibold text-white font-montserrat">(string "January 25 & 26, 2027")</div>
+      <div class_="mt-2 text-lg lg:text-xl text-gray-300 font-montserrat">(string "Hosted by FP Launchpad, IIT Madras")</div>
+      <a class_="mt-10 inline-flex items-center gap-3 bg-primary_light hover:bg-primary_dark text-white font-montserrat font-bold text-2xl lg:text-3xl px-10 py-5 rounded-full shadow-lg transition-colors" href=(registration_url) target=`_blank rel="noopener noreferrer">
+        (string "Register here")
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor" class_="w-7 h-7">
           <path strokeLinecap=`round strokeLinejoin=`round d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
         </svg>
       </a>
