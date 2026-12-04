@@ -73,7 +73,7 @@ let make () =
 
 <ul>
   <li><a href="https://discord.gg/B9cM6DSWVW" target="_blank">Join our Discord</a></li>
-  <li>Follow us on <a href="https://x.com/FunOCaml" target="_blank">X/Twitter</a> and <a href="https://bsky.app/profile/fun-ocaml.com" target="_blank">Bluesky</a></li>
+  <li>Follow us on <a href="https://x.com/FunOCaml" target="_blank">X/Twitter</a> , <a href="https://bsky.app/profile/fun-ocaml.com" target="_blank">Bluesky</a> and <a href="https://www.linkedin.com/company/fun-ocaml" target="_blank">LinkedIn</a></li>
   <li>Subscribe to our <a href="https://www.youtube.com/@FUNOCaml" target="_blank">YouTube channel</a></li>
   <li>Watch videos on <a href="https://watch.ocaml.org/c/funocaml/videos" target="_blank">watch.ocaml.org</a></li>
 </ul>
