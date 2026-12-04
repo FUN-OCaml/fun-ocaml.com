@@ -20,6 +20,7 @@ let social_links =
   list [
     social_link ~href:"https://bsky.app/profile/fun-ocaml.com" ~label:"FUN OCaml on Bluesky" Social_icons.bluesky;
     social_link ~href:"https://x.com/FunOCaml" ~label:"FUN OCaml on X" Social_icons.twitter;
+    social_link ~href:"https://www.linkedin.com/company/fun-ocaml" ~label:"FUN OCaml on LinkedIn" Social_icons.linkedin;
     social_link ~href:"https://www.youtube.com/@FUNOCaml" ~label:"FUN OCaml on YouTube" Social_icons.youtube;
     social_link ~href:"https://watch.ocaml.org/c/funocaml/videos" ~label:"FUN OCaml on watch.ocaml.org" Social_icons.other;
   ]
