@@ -47,6 +47,29 @@ let render (s: Data2027.Sessions.t) =
             (s.abstract |> unsafe)
           </div>
 
+          (match List.filter (fun (p : Data2027.People.t) -> String.trim p.bio <> "") s.speakers with
+           | [] -> JSX.null
+           | with_bio ->
+             <div>
+               (h2 ~classes:"mt-12" (if List.length with_bio > 1 then "About the speakers" else "About the speaker"))
+               <div class_="mt-6 prose prose-lg">
+                 (list (List.map (fun (p : Data2027.People.t) ->
+                   (* paragraphs are separated by a blank line; lines within one are joined *)
+                   let paras =
+                     List.fold_left (fun (acc, cur) line ->
+                         let line = String.trim line in
+                         if line = "" then ((if cur = [] then acc else String.concat " " (List.rev cur) :: acc), [])
+                         else (acc, line :: cur))
+                       ([], []) (String.split_on_char '\n' p.bio)
+                     |> (fun (acc, cur) -> List.rev (if cur = [] then acc else String.concat " " (List.rev cur) :: acc))
+                   in
+                   <div>
+                     (if List.length s.speakers > 1 then <h3>(string p.name)</h3> else JSX.null)
+                     (list (List.map (fun para -> <p>(string para)</p>) paras))
+                   </div>) with_bio))
+               </div>
+             </div>)
+
           (match (s.youtube_video, s.watch_ocaml_org_video) with
            | (None, None) -> JSX.null
            | _ ->

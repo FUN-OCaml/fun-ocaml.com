@@ -4,7 +4,7 @@
   affiliation: Tarides
   bio: |
       OCaml.org maintainer, team lead of the documentation team at Tarides.
-      After receiving a Ph.D. in 2013 from Saarland university, she became
+      After receiving a Ph.D. in 2013 from Saarland University, she became
       a stay-at-home mother interested in web application and database development until she joined Tarides to work on making OCaml a mainstream programming language.
   github: "sabine"
   twitter: "sabine_s_"
@@ -55,32 +55,42 @@
 - slug: "senthilnathan"
   name: "Senthilnathan"
   affiliation: ""
-  bio: ""
+  bio: |
+    software engineer working across ml systems, backend infrastructure, and compilers. i’ve worked on production ml systems, built a small llm inference runtime in rust, and contributed to open-source compiler projects including rust and llvm.
+
+    i’m especially interested in type systems, inference runtimes, compiler internals, and the point where language design starts affecting systems correctness. lately, i’ve been exploring ocaml from that angle.
   other_socials: []
 - slug: "shreyas"
   name: "Shreyas Mididoddi"
   affiliation: ""
-  bio: ""
+  bio: |
+    Shreyas Mididoddi is a software engineer (apparently) who writes web stuff while loudly complaining about JavaScript. He’s a Zig evangelist, performance nerd, and Arch Linux user currently experimenting with using Zig as the assembler and linker for OCaml (zcaml). Here to have fun and make friends.
   other_socials: []
 - slug: "frederic"
   name: "Frédéric Lang"
   affiliation: ""
-  bio: ""
+  bio: |
+    Frédéric Lang works on bringing web technologies and OCaml together. He is the author of owebview, OCaml bindings to the `webview` C library that put a native window around the system's own web engine, and of Sun notes, a desktop note-taking application written entirely in OCaml — on both sides of the window. Both are released under the MIT licence.
+
+    He was most recently a research engineer at IRISA, where he worked on the development of SmartFCA, an ANR-funded platform for Formal Concept Analysis and the exploration of complex data. Before that he was a web developer in cybersecurity at Orange Cyberdefense.
   other_socials: []
 - slug: "manas"
   name: "Manas Jayanth"
   affiliation: ""
-  bio: ""
+  bio: |
+    Love working on Reason OCaml tools.
   other_socials: []
 - slug: "eduardo"
   name: "Eduardo Rafael"
   affiliation: ""
-  bio: ""
+  bio: |
+    I'm an enthusiast of statically typed functional programming trying to craft a silver bullet.
   other_socials: []
 - slug: "deval"
   name: "Deval Gupta"
   affiliation: ""
-  bio: ""
+  bio: |
+    Deval Gupta is a computer science student and compiler developer working with LLVM, Clang, and MLIR. He contributes to open source projects such as p4mlir, LFortran and Emscripten and has worked on LLVM and MLIR based compiler infrastructure and code obfuscation. He is an ACM SIGPLAN-M mentee and an active contributor to the compiler and open source communities in Bengaluru.
   other_socials: []
 - slug: "vishruth"
   name: "Vishruth Thimmaiah"
@@ -90,21 +100,27 @@
 - slug: "leandro"
   name: "Leandro Ostera"
   affiliation: ""
-  bio: ""
+  bio: |
+    hi my name is leo
   github: leostera
   other_socials: []
 - slug: "chukwuma"
   name: "Chukwuma Akunyili"
-  affiliation: ""
-  bio: ""
+  affiliation: "Qucoon"
+  bio: |
+    I'm a software engineer at Qucoon. I maintain backend applications using Kotlin, while teaching Java and Spring Boot to students at TeSA and Kotlin to interns on the backend team, and I also write OCaml on weekends for the joy of it.
+
+    I believe the best way to learn a language is to build one small thing all the way to the finish line, and I enjoy making OCaml approachable for developers coming from mainstream languages.
   other_socials: []
 - slug: "xavier"
   name: "Xavier Van de Woestyne"
   affiliation: "Tarides"
-  bio: ""
+  bio: |
+    I am a software engineer at Tarides, where I work on editor support and I am one of the maintainers of YOCaml, a very friendly static blog generator!
   other_socials: []
 - slug: "ayush"
   name: "Ayush Shukla"
-  affiliation: ""
-  bio: ""
+  affiliation: "AMS · Thadomal Shahani Engineering College"
+  bio: |
+    I'm Ayush Shukla, a BTech student at Thadomal Shahani Engineering College in Mumbai. I lead development at AMS, where I work on AMS Access, a hiring and assessment platform. Most of my time goes to systems programming — compilers, Linux/Windows internals, FPGA and embedded work, and open source. I love exploring CS, maths and everything around them. If you want to talk formal systems, theorem provers, functional programming, compilers, OS, C++ or just random research papers, get in touch.
   other_socials: []
