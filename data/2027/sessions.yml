@@ -344,7 +344,7 @@
       The tentative slides can be viewed [here](https://drive.google.com/file/d/1HPOJTdnNCEGJLJh7pkv9usfVhQaYSNSF/view?usp=sharing).
       (Alternatively you can copy this link - https://drive.google.com/file/d/1HPOJTdnNCEGJLJh7pkv9usfVhQaYSNSF/view?usp=sharing)
 
-      Instead of writing RTL in the traditional way, we’ll be using OCaml’s type system and abstractions to build **typed signal graphs**, simulate circuits directly, generate portable **Verilog**, and finally run the designs on a real **iCE40 HX5K FPGA** using the completely open-source **IceStorm** toolchain.
+      Instead of writing RTL in the traditional way, we’ll be using OCaml’s type system and abstractions to build **typed signal graphs**, simulate circuits directly, generate portable **Verilog**, and finally run the designs on real FPGA hardware.
 
       ## What We'll Build
 
@@ -367,7 +367,7 @@
       * Functor-based hardware reuse
       * Expect-test based waveform regression
       * Verilog generation
-      * The open-source FPGA workflow with **IceStorm**
+      * Synthesizing and deploying to real FPGA hardware
 
       You don't need previous FPGA or Verilog experience to follow along. 
       **Some OCaml experience is trivially useful.**
