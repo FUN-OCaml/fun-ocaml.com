@@ -61,16 +61,17 @@ let program_section =
       </div>
       <div class_="prose prose-xl">
       ({|
-**Fun OCaml 2027** is a **2 days open source hacking event**
-dedicated to OCaml enthusiasts and professionals around the globe!
+**FUN OCaml 2027** is a **two-day OCaml and functional programming conference**
+in Bengaluru (Bangalore), India, for OCaml enthusiasts, professionals and students!
 
 Let's get together for an exhilarating event packed with creativity, innovation, and learning:
 
 * Collaborate on open source projects
-* Learn through workshops, talks, and hands-on session,
+* Learn through talks and hands-on workshops
 * Connect with fellow OCaml developers
 * Celebrate the impact and potential of OCaml for solving real-world problems.
 
+Tickets cost ₹1,000, food and drinks included.
 For more details, see the [About FUN OCaml](/about/) page.
 
 Talks will be live-streamed and will appear on [watch.ocaml.org](https://watch.ocaml.org/c/funocaml/videos) and [the FUN OCaml YouTube channel](https://youtube.com/@FunOCaml) after the event.
@@ -350,7 +351,7 @@ let organizers_section =
   </div>
 
 let make () =
-  <Layout title=("FUN OCaml 2027: OCaml Conference & Workshops | Bengaluru Jan 25-26") canonical=("https://fun-ocaml.com/") include_event_schema=(true)>
+  <Layout title=("FUN OCaml 2027: OCaml Conference in Bengaluru (Bangalore), India · Jan 25–26") canonical=("https://fun-ocaml.com/") include_event_schema=(true)>
     ([
      hero_section;
      list program_section;

@@ -96,7 +96,10 @@ let render_sitemap () =
     in
     
     (* Get current date in ISO format *)
-    let current_date = "2025-12-15" in (* Will be updated on each build *)
+    let current_date =
+      let t = Unix.gmtime (Unix.time ()) in
+      Printf.sprintf "%04d-%02d-%02d" (t.tm_year + 1900) (t.tm_mon + 1) t.tm_mday
+    in
     
     let url_list =
       [
@@ -156,6 +159,56 @@ let render_sitemap () =
     Printf.printf "Error rendering sitemap: %s\n" (Printexc.to_string e);
     raise e
 
+
+(* /llms.txt: a plain-text summary for LLMs and answer engines *)
+let render_llms_txt () =
+  let session (s : Data2027.Sessions.t) =
+    let speakers =
+      s.speakers |> List.map (fun (p : Data2027.People.t) -> p.name) |> String.concat ", "
+    in
+    let kind = match s.kind with Data2027.Sessions.Workshop -> "workshop" | Talk -> "talk" in
+    Printf.sprintf "- [%s](%s/2027/%s/): %s by %s" s.title base_url s.slug kind speakers
+  in
+  let sessions kind =
+    Data2027.Sessions.all
+    |> List.filter (fun (s : Data2027.Sessions.t) -> s.kind = kind)
+    |> List.map session |> String.concat "\n"
+  in
+  let txt =
+    Printf.sprintf
+      {|# FUN OCaml 2027
+
+> FUN OCaml 2027 is a two-day OCaml and functional programming conference in Bengaluru (Bangalore), India, on January 25–26, 2027, at MLR Convention Centre, JP Nagar. Day 1 has a keynote by KC Sivaramakrishnan and talks, live-streamed on YouTube (https://www.youtube.com/@FUNOCaml). Day 2 has hands-on workshops and hacking. Tickets cost ₹1,000, food and drinks included. It is hosted by FP Launchpad, IIT Madras. Earlier editions took place in Berlin (2024) and Warsaw (2025).
+
+## Key pages
+
+- [FUN OCaml 2027 home, program and registration](%s/)
+- [About FUN OCaml](%s/about/)
+- [Travel guide for Bengaluru](%s/travel-guide/)
+- [Registration](https://conf.code.iitm.ac.in/conf/Fun_OCaml_2027/login)
+- [Recordings of earlier editions on YouTube](https://www.youtube.com/@FUNOCaml)
+- [Recordings on watch.ocaml.org](https://watch.ocaml.org/c/funocaml/videos)
+
+## Talks (January 25, 2027)
+
+%s
+
+## Workshops (January 26, 2027)
+
+%s
+
+## Earlier editions
+
+- [FUN OCaml 2025, Warsaw](%s/2025/)
+- [FUN OCaml 2024, Berlin](%s/2024/)
+|}
+      base_url base_url base_url
+      (sessions Data2027.Sessions.Talk)
+      (sessions Data2027.Sessions.Workshop)
+      base_url base_url
+  in
+  write_file "output/llms.txt" txt
+
 let () =
   try
     render_homepage ();
@@ -163,6 +216,7 @@ let () =
     render_about_page ();
     render_travel_guide_page ();
     render_sitemap ();
+    render_llms_txt ();
     Data2024.Sessions.all
     |> List.iter (fun (s : Data2024.Sessions.t) -> render_session_page s);
     Data2025.Sessions.all
