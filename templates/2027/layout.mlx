@@ -70,6 +70,7 @@ let event_schema_script =
 {
   "@context": "https://schema.org",
   "@type": "Event",
+  "@id": "https://fun-ocaml.com/#event",
   "name": "FUN OCaml 2027",
   "description": "A 2-day open source OCaml conference featuring talks, hands-on workshops, and collaborative hacking for OCaml developers worldwide, organized by FP Launchpad India",
   "startDate": "2027-01-25T09:00:00+05:30",
@@ -105,6 +106,14 @@ let event_schema_script =
   "performer": {
     "@type": "Organization",
     "name": "FUN OCaml Community"
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": "https://conf.code.iitm.ac.in/conf/Fun_OCaml_2027/login",
+    "price": "1000",
+    "priceCurrency": "INR",
+    "availability": "https://schema.org/InStock",
+    "description": "Ticket for both days, food and drinks included"
   },
   "url": "https://fun-ocaml.com",
   "keywords": "OCaml, functional programming, conference, workshop, open source, programming languages, type safety, Bengaluru, Bangalore, India, FP Launchpad"
