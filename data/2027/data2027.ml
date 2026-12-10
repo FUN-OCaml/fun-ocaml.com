@@ -198,16 +198,16 @@ module Sponsors = struct
   let all : sponsor list =
     [
       {
+        name = "OCaml Software Foundation";
+        logo_url = "/2027/sponsors/ocsf.svg";
+        url = "https://ocaml-sf.org";
+        reason = GoldSponsor;
+      };
+      {
         name = "Jane Street";
         logo_url = "/2027/sponsors/jane-street.png";
         url = "https://www.janestreet.com";
         reason = BronzeSponsor;
-      };
-      {
-        name = "OCaml Software Foundation";
-        logo_url = "/2027/sponsors/ocsf.svg";
-        url = "https://ocaml-sf.org";
-        reason = Sponsor;
       };
       {
         name = "Tarides";
