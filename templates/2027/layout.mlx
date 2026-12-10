@@ -1,6 +1,6 @@
 open JSX
 
-let description = "Join FUN OCaml 2027: a 2-day open source OCaml conference in Bengaluru, India with talks, hands-on workshops, and collaborative hacking. Organized by FP Launchpad, IIT Madras."
+let description = "FUN OCaml 2027 is a 2-day OCaml and functional programming conference in Bengaluru (Bangalore), India, on January 25–26, 2027: talks, live-streamed on YouTube, and hands-on workshops. Tickets ₹1,000 with food included. Hosted by FP Launchpad, IIT Madras."
 let social_media_preview_version = "2"
 let social_media_preview_src =
   "https://fun-ocaml.com/2027/social-media-preview.png?v=" ^ social_media_preview_version
@@ -72,12 +72,13 @@ let event_schema_script =
   "@type": "Event",
   "@id": "https://fun-ocaml.com/#event",
   "name": "FUN OCaml 2027",
-  "description": "A 2-day open source OCaml conference featuring talks, hands-on workshops, and collaborative hacking for OCaml developers worldwide, organized by FP Launchpad India",
+  "alternateName": ["FUN OCaml Bengaluru", "FUN OCaml Bangalore"],
+  "description": "A 2-day OCaml and functional programming conference in Bengaluru (Bangalore), India: talks, live-streamed on YouTube, hands-on workshops, and collaborative hacking. Hosted by FP Launchpad, IIT Madras.",
   "startDate": "2027-01-25T09:00:00+05:30",
   "endDate": "2027-01-26T22:00:00+05:30",
   "eventStatus": "https://schema.org/EventScheduled",
-  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-  "location": {
+  "eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
+  "location": [{
     "@type": "Place",
     "name": "MLR Convention Centre",
     "address": {
@@ -94,7 +95,11 @@ let event_schema_script =
       "longitude": 77.5851347
     },
     "hasMap": "https://www.google.com/maps/place/MLR+Convention+Centre/@12.8916901,77.5825598,1421m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3bae154742e61447:0xdee3855738bcac4f!8m2!3d12.8916901!4d77.5851347!16s%2Fg%2F1tj99fq3"
-  },
+  }, {
+    "@type": "VirtualLocation",
+    "name": "FUN OCaml YouTube channel (talks live-streamed)",
+    "url": "https://www.youtube.com/@FUNOCaml"
+  }],
   "image": [
     "https://fun-ocaml.com/2027/social-media-preview.png?v=2"
   ],
@@ -104,8 +109,9 @@ let event_schema_script =
     "url": "https://fplaunchpad.org"
   },
   "performer": {
-    "@type": "Organization",
-    "name": "FUN OCaml Community"
+    "@type": "Person",
+    "name": "KC Sivaramakrishnan",
+    "description": "Keynote speaker"
   },
   "offers": {
     "@type": "Offer",
@@ -191,7 +197,15 @@ let footer children =
   </footer>
 
 let make ~title ?description:desc ?canonical:canon ?(include_event_schema=false) ?(head_extra=JSX.null) ~children () =
-  let title = title ^ " - Fun OCaml 2027" in
+  let title =
+    let lower = String.lowercase_ascii title in
+    let has_name =
+      let n = "fun ocaml" in
+      let rec go i = i + String.length n <= String.length lower
+                     && (String.sub lower i (String.length n) = n || go (i + 1)) in
+      go 0
+    in
+    if has_name then title else title ^ " - FUN OCaml 2027" in
   let page_description = match desc with Some d -> d | None -> description in
   let page_url = match canon with Some url -> url | None -> "https://fun-ocaml.com" in
   <html lang="en">

@@ -139,8 +139,15 @@ module Json_ld = struct
          | None -> [])
       @ [
         ("eventStatus", str "https://schema.org/EventScheduled");
-        ("eventAttendanceMode", str "https://schema.org/OfflineEventAttendanceMode");
-        ("location", place);
+      ]
+      @ (match s.kind with
+         | Talk ->
+           [ ("eventAttendanceMode", str "https://schema.org/MixedEventAttendanceMode");
+             ("location", arr [ place; obj [ ("@type", str "VirtualLocation"); ("url", str "https://www.youtube.com/@FUNOCaml") ] ]) ]
+         | Workshop ->
+           [ ("eventAttendanceMode", str "https://schema.org/OfflineEventAttendanceMode");
+             ("location", place) ])
+      @ [
         ("image", arr [ str (site ^ "/2027/social-media-preview.png?v=2") ]);
         ("performer", arr (List.map person s.speakers));
         ("offers", obj [
@@ -162,14 +169,29 @@ end
 
 let render (s: Data2027.Sessions.t) =
   let speaker_names = s.speakers |> List.map (fun (p: Data2027.People.t) -> p.name) |> String.concat ", " in
-  let prefix = Printf.sprintf "%s by %s. " s.title speaker_names in
-  let max_abstract_len = max 50 (155 - String.length prefix) in
+  let when_ =
+    match Json_ld.times s.slug with
+    | Some (start, _) when String.length start >= 10 && String.sub start 0 10 = "2027-01-26" -> "Jan 26"
+    | _ -> "Jan 25"
+  in
+  let kind = match s.kind with Workshop -> "workshop" | Talk -> "talk" in
+  let prefix =
+    Printf.sprintf "%s by %s, a %s at FUN OCaml 2027 in Bengaluru (%s). " s.title speaker_names kind when_
+  in
+  (* one line, no markdown headings or emphasis markers *)
+  let clean text =
+    String.split_on_char '\n' text |> List.map String.trim
+    |> List.filter (fun l -> l <> "" && l.[0] <> '#')
+    |> String.concat " "
+    |> String.split_on_char '*' |> String.concat ""
+  in
+  let max_abstract_len = max 80 (230 - String.length prefix) in
   let description = match s.meta_description with
-    | Some d -> truncate_string 155 (prefix ^ d)
-    | None -> prefix ^ (truncate_string max_abstract_len s.abstract_plain)
+    | Some d -> truncate_string 230 (prefix ^ clean d)
+    | None -> prefix ^ (truncate_string max_abstract_len (clean s.abstract_plain))
   in
   let canonical = Printf.sprintf "https://fun-ocaml.com/2027/%s/" s.slug in
-  let schema_description = truncate_string 500 s.abstract_plain in
+  let schema_description = truncate_string 500 (clean s.abstract_plain) in
   <Layout title=(s.title) description=(description) canonical=(canonical)
     head_extra=(Json_ld.script ~url:canonical ~description:schema_description s)>
     [
