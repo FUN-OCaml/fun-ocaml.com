@@ -209,7 +209,7 @@
       Chaufr is a ride and chauffeur marketplace for Lagos, Nigeria: riders can book a standard ride, or book a vetted chauffeur to drive *their own car* for a few hours. 
       It is a real startup attempt, not a demo. Version 1 went to Y Combinator in January 2026 and was rejected. I rebuilt it from scratch, and version 2 launches publicly on 14 December 2026, timed for "Detty December", when the diaspora comes home and Lagos transport is at its most strained.
 
-      The whole stack is OCaml: Dream, dream-html and htmx for the web, Caqti on PostgreSQL, Lwt, Argon2 and OpenTelemetry. Outbound email goes through ocaml-smtpd, an Eio-based mail server I patched upstream while deploying it. Everything, database included, runs on one 1 vCPU / 1 GB UpCloud server that costs $3.50 a month.
+      The whole stack is OCaml: Dream and dream-html for the server-rendered web app, Caqti on PostgreSQL, Lwt, Argon2 and OpenTelemetry. Outbound email goes through ocaml-smtpd, an Eio-based mail server I patched upstream while deploying it. Everything, database included, runs on one 1 vCPU / 1 GB UpCloud server that costs $3.50 a month.
 
       Budget shaped every decision, so this talk is about how OCaml changes a startup's economics:
 
