@@ -181,7 +181,7 @@ let footer children =
     </div>
   </footer>
 
-let make ~title ?description:desc ?canonical:canon ?(include_event_schema=false) ~children () =
+let make ~title ?description:desc ?canonical:canon ?(include_event_schema=false) ?(head_extra=JSX.null) ~children () =
   let title = title ^ " - Fun OCaml 2027" in
   let page_description = match desc with Some d -> d | None -> description in
   let page_url = match canon with Some url -> url | None -> "https://fun-ocaml.com" in
@@ -227,6 +227,7 @@ let make ~title ?description:desc ?canonical:canon ?(include_event_schema=false)
       <meta name="twitter:image:alt" content="FUN OCaml 2027 conference branding and event details"/>
       
       (if include_event_schema then event_schema_script else null)
+      (head_extra)
       
       <script>
         ({|

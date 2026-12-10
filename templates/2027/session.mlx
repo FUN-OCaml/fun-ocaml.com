@@ -19,6 +19,147 @@ let truncate_string max_len str =
     | Some i when i > max_len - 30 -> String.sub truncated 0 i ^ "..."
     | _ -> truncated ^ "..."
 
+(* schema.org JSON-LD for a session page: the session is an Event (an
+   EducationEvent for workshops) whose superEvent is FUN OCaml 2027, so
+   search engines and LLMs get its name, speakers, time and place. *)
+module Json_ld = struct
+  let str s =
+    let b = Buffer.create (String.length s + 2) in
+    Buffer.add_char b '"';
+    String.iteri (fun i c ->
+        match c with
+        | '"' -> Buffer.add_string b "\\\""
+        | '\\' -> Buffer.add_string b "\\\\"
+        | '\n' -> Buffer.add_string b "\\n"
+        | '\r' -> Buffer.add_string b "\\r"
+        | '\t' -> Buffer.add_string b "\\t"
+        (* keep "</script>" from closing the script element *)
+        | '/' when i > 0 && s.[i - 1] = '<' -> Buffer.add_string b "\\/"
+        | c when Char.code c < 0x20 -> Buffer.add_string b (Printf.sprintf "\\u%04x" (Char.code c))
+        | c -> Buffer.add_char b c)
+      s;
+    Buffer.add_char b '"';
+    Buffer.contents b
+
+  let obj fields =
+    "{" ^ String.concat "," (List.map (fun (k, v) -> str k ^ ":" ^ v) fields) ^ "}"
+
+  let arr items = "[" ^ String.concat "," items ^ "]"
+
+  let site = "https://fun-ocaml.com"
+
+  let place =
+    obj [
+      ("@type", str "Place");
+      ("name", str "MLR Convention Centre");
+      ("address", obj [
+          ("@type", str "PostalAddress");
+          ("streetAddress", str "Cassia Block, Brigade Millennium Campus, JP Nagar 7th Phase");
+          ("addressLocality", str "Bengaluru");
+          ("addressRegion", str "Karnataka");
+          ("postalCode", str "560078");
+          ("addressCountry", str "IN");
+        ]);
+    ]
+
+  let conference =
+    obj [
+      ("@type", str "Event");
+      ("@id", str (site ^ "/#event"));
+      ("name", str "FUN OCaml 2027");
+      ("description", str "A 2-day open source OCaml conference in Bengaluru, India with talks, hands-on workshops, and collaborative hacking.");
+      ("startDate", str "2027-01-25T09:00:00+05:30");
+      ("endDate", str "2027-01-26T22:00:00+05:30");
+      ("eventStatus", str "https://schema.org/EventScheduled");
+      ("eventAttendanceMode", str "https://schema.org/OfflineEventAttendanceMode");
+      ("location", place);
+      ("url", str site);
+      ("organizer", obj [
+          ("@type", str "Organization");
+          ("name", str "FP Launchpad");
+          ("url", str "https://fplaunchpad.org");
+        ]);
+    ]
+
+  (* "9:15 - 9:50" on 2027-01-25 -> ("2027-01-25T09:15:00+05:30", ...) *)
+  let times slug =
+    let iso date hm =
+      match String.split_on_char ':' (String.trim hm) with
+      | [ h; m ] -> Some (Printf.sprintf "%sT%02d:%s:00+05:30" date (int_of_string h) m)
+      | _ -> None
+    in
+    let find date (day : Data2027.Schedule.schedule) =
+      List.find_map (fun (row : Data2027.Schedule.schedule_row) ->
+          if row.slug = Some slug then
+            match String.split_on_char '-' row.time with
+            | [ a; b ] -> (
+                match (iso date a, iso date b) with
+                | Some a, Some b -> Some (a, b)
+                | _ -> None)
+            | _ -> None
+          else None)
+        day.schedule
+    in
+    match find "2027-01-25" Data2027.Schedule.day_one with
+    | Some t -> Some t
+    | None -> find "2027-01-26" Data2027.Schedule.day_two
+
+  let same_as (p : Data2027.People.t) =
+    List.filter_map (function
+        | Data2027.People.GitHub u -> Some ("https://github.com/" ^ u)
+        | Twitter u -> Some ("https://x.com/" ^ u)
+        | LinkedIn u -> Some ("https://www.linkedin.com/in/" ^ u)
+        | Bluesky u -> Some ("https://bsky.app/profile/" ^ u)
+        | Twitch u -> Some ("https://www.twitch.tv/" ^ u)
+        | YouTube u -> Some ("https://www.youtube.com/@" ^ u)
+        | Other { href; _ } -> Some href
+        | Mastodon _ -> None)
+      p.socials
+
+  let person (p : Data2027.People.t) =
+    obj (
+      [ ("@type", str "Person"); ("name", str p.name) ]
+      @ (if String.trim p.affiliation = "" then []
+         else [ ("affiliation", obj [ ("@type", str "Organization"); ("name", str p.affiliation) ]) ])
+      @ (match p.img_src with Some src -> [ ("image", str (site ^ src)) ] | None -> [])
+      @ (match same_as p with [] -> [] | l -> [ ("sameAs", arr (List.map str l)) ]))
+
+  let session ~url ~description (s : Data2027.Sessions.t) =
+    let kind = match s.kind with Workshop -> "workshop" | Talk -> "talk" in
+    obj (
+      [
+        ("@context", str "https://schema.org");
+        ("@type", str (match s.kind with Workshop -> "EducationEvent" | Talk -> "Event"));
+        ("name", str s.title);
+        ("description", str description);
+        ("url", str url);
+      ]
+      @ (match times s.slug with
+         | Some (a, b) -> [ ("startDate", str a); ("endDate", str b) ]
+         | None -> [])
+      @ [
+        ("eventStatus", str "https://schema.org/EventScheduled");
+        ("eventAttendanceMode", str "https://schema.org/OfflineEventAttendanceMode");
+        ("location", place);
+        ("image", arr [ str (site ^ "/2027/social-media-preview.png?v=2") ]);
+        ("performer", arr (List.map person s.speakers));
+        ("offers", obj [
+            ("@type", str "Offer");
+            ("url", str site);
+            ("price", str "1000");
+            ("priceCurrency", str "INR");
+            ("availability", str "https://schema.org/InStock");
+            ("description", str ("Ticket for FUN OCaml 2027, covers this " ^ kind ^ ", food and drinks"));
+          ]);
+        ("superEvent", conference);
+        ("inLanguage", str "en");
+        ("keywords", str ("OCaml, " ^ kind ^ ", FUN OCaml 2027, Bengaluru, functional programming"));
+      ])
+
+  let script ~url ~description s =
+    <script type_="application/ld+json">(session ~url ~description s |> unsafe)</script>
+end
+
 let render (s: Data2027.Sessions.t) =
   let speaker_names = s.speakers |> List.map (fun (p: Data2027.People.t) -> p.name) |> String.concat ", " in
   let prefix = Printf.sprintf "%s by %s. " s.title speaker_names in
@@ -28,7 +169,9 @@ let render (s: Data2027.Sessions.t) =
     | None -> prefix ^ (truncate_string max_abstract_len s.abstract_plain)
   in
   let canonical = Printf.sprintf "https://fun-ocaml.com/2027/%s/" s.slug in
-  <Layout title=(s.title) description=(description) canonical=(canonical)>
+  let schema_description = truncate_string 500 s.abstract_plain in
+  <Layout title=(s.title) description=(description) canonical=(canonical)
+    head_extra=(Json_ld.script ~url:canonical ~description:schema_description s)>
     [
       <div class_="container mx-auto px-6 py-12">
         <div class_="max-w-4xl">
