@@ -146,17 +146,6 @@
   youtube_video: null
   watch_ocaml_org_video: null
 
-- slug: "linear-oxcaml"
-  title: "Linear OxCaml and the Power of Uniqueness"
-  speakers: ["eduardo"]
-  kind: talk
-  abstract: |
-      Clarifying what is linearity, how it relates to uniqueness, mutability and why it's the biggest foundational improvement to performance in OCaml.
-  links: []
-  slides: null
-  youtube_video: null
-  watch_ocaml_org_video: null
-
 - slug: "oxcaml-mlir"
   title: "Compiling OxCaml with MLIR"
   speakers: ["deval", "vishruth"]
