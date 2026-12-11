@@ -80,12 +80,6 @@
   bio: |
     Love working on Reason OCaml tools.
   other_socials: []
-- slug: "eduardo"
-  name: "Eduardo Rafael"
-  affiliation: ""
-  bio: |
-    I'm an enthusiast of statically typed functional programming trying to craft a silver bullet.
-  other_socials: []
 - slug: "deval"
   name: "Deval Gupta"
   affiliation: ""
