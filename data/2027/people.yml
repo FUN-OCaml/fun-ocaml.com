@@ -52,14 +52,6 @@
   bio: |
       Senior Software Engineer at AMD and member of the FUN OCaml 2027 local organising committee.
   other_socials: []
-- slug: "senthilnathan"
-  name: "Senthilnathan"
-  affiliation: ""
-  bio: |
-    software engineer working across ml systems, backend infrastructure, and compilers. i’ve worked on production ml systems, built a small llm inference runtime in rust, and contributed to open-source compiler projects including rust and llvm.
-
-    i’m especially interested in type systems, inference runtimes, compiler internals, and the point where language design starts affecting systems correctness. lately, i’ve been exploring ocaml from that angle.
-  other_socials: []
 - slug: "shreyas"
   name: "Shreyas Mididoddi"
   affiliation: ""
