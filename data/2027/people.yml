@@ -58,14 +58,6 @@
   bio: |
     Shreyas Mididoddi is a software engineer (apparently) who writes web stuff while loudly complaining about JavaScript. He’s a Zig evangelist, performance nerd, and Arch Linux user currently experimenting with using Zig as the assembler and linker for OCaml (zcaml). Here to have fun and make friends.
   other_socials: []
-- slug: "frederic"
-  name: "Frédéric Lang"
-  affiliation: ""
-  bio: |
-    Frédéric Lang works on bringing web technologies and OCaml together. He is the author of owebview, OCaml bindings to the `webview` C library that put a native window around the system's own web engine, and of Sun notes, a desktop note-taking application written entirely in OCaml — on both sides of the window. Both are released under the MIT licence.
-
-    He was most recently a research engineer at IRISA, where he worked on the development of SmartFCA, an ANR-funded platform for Formal Concept Analysis and the exploration of complex data. Before that he was a web developer in cybersecurity at Orange Cyberdefense.
-  other_socials: []
 - slug: "manas"
   name: "Manas Jayanth"
   affiliation: ""
