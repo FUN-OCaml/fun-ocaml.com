@@ -97,8 +97,8 @@ let event_schema_script =
     "hasMap": "https://www.google.com/maps/place/MLR+Convention+Centre/@12.8916901,77.5825598,1421m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3bae154742e61447:0xdee3855738bcac4f!8m2!3d12.8916901!4d77.5851347!16s%2Fg%2F1tj99fq3"
   }, {
     "@type": "VirtualLocation",
-    "name": "FUN OCaml YouTube channel (talks live-streamed)",
-    "url": "https://www.youtube.com/@FUNOCaml"
+    "name": "FUN OCaml 2027 livestream on YouTube (talks)",
+    "url": "https://www.youtube.com/watch?v=7csyNQ-5TT8"
   }],
   "image": [
     "https://fun-ocaml.com/2027/social-media-preview.png?v=2"

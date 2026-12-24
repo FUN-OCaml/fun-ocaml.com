@@ -1,6 +1,6 @@
 open JSX
 
-let youtube_url = "https://www.youtube.com/@FUNOCaml"
+let livestream_url = "https://www.youtube.com/watch?v=7csyNQ-5TT8"
 let discord_url = "https://discord.gg/B9cM6DSWVW"
 
 let registration_url = "https://conf.code.iitm.ac.in/conf/Fun_OCaml_2027/login"
@@ -74,7 +74,7 @@ Let's get together for an exhilarating event packed with creativity, innovation,
 Tickets cost ₹1,000, food and drinks included.
 For more details, see the [About FUN OCaml](/about/) page.
 
-Talks will be live-streamed and will appear on [watch.ocaml.org](https://watch.ocaml.org/c/funocaml/videos) and [the FUN OCaml YouTube channel](https://youtube.com/@FunOCaml) after the event.
+Talks will be [live-streamed on YouTube](https://www.youtube.com/watch?v=7csyNQ-5TT8) and will appear on [watch.ocaml.org](https://watch.ocaml.org/c/funocaml/videos) and [the FUN OCaml YouTube channel](https://youtube.com/@FunOCaml) after the event.
       |}
       |> Cmarkit.Doc.of_string ~strict:true
       |> Cmarkit_html.of_doc ~safe:false
@@ -193,8 +193,8 @@ let schedule_day_one_section =
         (tag ~classes:"text-xl mt-4" "January 25 · Talks · 9:00–17:45")
       </div>
       <p class_="mt-4 text-center text-gray-300">
-        "All times are local (IST, UTC+5:30). Talks are live-streamed on the "
-        <a href=(youtube_url) class_="underline">"FUN OCaml YouTube channel"</a>
+        "All times are local (IST, UTC+5:30). Talks are "
+        <a href=(livestream_url) class_="underline">"live-streamed on YouTube"</a>
         "."
       </p>
 
