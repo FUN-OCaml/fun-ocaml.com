@@ -30,7 +30,7 @@ schedule:
       event: "Lunch"
       kind: "break"
     - time: "13:30 - 13:40"
-      event: "Welcome for the Live Stream Audience"
+      event: "Welcome Back (and Hello, Europe!)"
       note: "9:00 - 9:10 in Paris (CET)"
     - time: "13:40 - 14:15"
       event: "Keynote"
