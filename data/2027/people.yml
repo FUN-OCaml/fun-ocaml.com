@@ -102,3 +102,9 @@
   bio: |
     I'm Ayush Shukla, a BTech student at Thadomal Shahani Engineering College in Mumbai. I lead development at AMS, where I work on AMS Access, a hiring and assessment platform. Most of my time goes to systems programming — compilers, Linux/Windows internals, FPGA and embedded work, and open source. I love exploring CS, maths and everything around them. If you want to talk formal systems, theorem provers, functional programming, compilers, OS, C++ or just random research papers, get in touch.
   other_socials: []
+- slug: "aalok"
+  name: "Aalok Thakkar"
+  affiliation: "Ashoka University"
+  bio: |
+    Aalok Thakkar is an Assistant Professor of Computer Science at Ashoka University. His research spans logic and programming languages, with particular focus on program verification and synthesis. He also works on computer science pedagogy, especially in the context of teaching programming.
+  other_socials: []
