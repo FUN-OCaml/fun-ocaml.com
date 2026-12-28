@@ -121,6 +121,23 @@
   youtube_video: null
   watch_ocaml_org_video: null
 
+- slug: "correctness-first"
+  title: "A Correctness First Introduction to Programming"
+  speakers: ["aalok"]
+  kind: talk
+  abstract: |
+      This talk presents my experience of teaching Introduction to Computer Science and Data Structures and Algorithms in OCaml at Ashoka University. Both courses start from one question: how do you prove that your program is correct?
+
+      In the introductory course, we have developed a framework called BOOP: Blueprint, Operations, OCaml, Proof. It asks students to write a specification, design an algorithm, implement it, and prove that the implementation meets the specification. OCaml suits this work because a recursive function over an algebraic data type and its proof by induction share the same structure.
+
+      The data structures course pushes this framework beyond structural recursion. OCaml's static types and modules let students state an interface, hide a representation, and reason about the invariant connecting them. The language also supports mutation and compiles to native code, which makes it practical for imperative structures such as dynamic arrays, skip lists, and hash tables.
+
+      I will discuss where OCaml helps, where it gets in the way, what I have learned from teaching these courses, and how students have responded.
+  links: []
+  slides: null
+  youtube_video: null
+  watch_ocaml_org_video: null
+
 - slug: "yocaml-workshop"
   title: "Your OCaml's Blog Using YOCaml"
   speakers: ["xavier"]
